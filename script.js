@@ -1,19 +1,17 @@
+
 const menuToggle = document.getElementById("menuToggle");
 const navigation = document.getElementById("navigation");
 
 menuToggle.addEventListener("click", () => {
-  navigation.classList.toggle("open");
-
-  menuToggle.textContent =
-    navigation.classList.contains("open") ? "✕" : "☰";
+  const isOpen = navigation.classList.toggle("open");
+  menuToggle.setAttribute("aria-expanded", isOpen);
 });
 
-document.querySelectorAll(".navigation a").forEach(link => {
+navigation.querySelectorAll("a").forEach((link) => {
   link.addEventListener("click", () => {
     navigation.classList.remove("open");
-    menuToggle.textContent = "☰";
+    menuToggle.setAttribute("aria-expanded", "false");
   });
 });
 
-document.getElementById("year").textContent =
-  new Date().getFullYear();
+document.getElementById("year").textContent = new Date().getFullYear();
